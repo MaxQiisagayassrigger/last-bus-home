@@ -1,0 +1,6 @@
+# Optional: if you use Rokit (https://github.com/rojo-rbx/rokit) instead of scripts/setup-tools.sh,
+# run `rokit install` to get the same pinned toolchain on PATH.
+[tools]
+rojo = "rojo-rbx/rojo@7.7.0"
+luau-lsp = "JohnnyMorganz/luau-lsp@1.69.0"
+stylua = "JohnnyMorganz/StyLua@2.5.2"

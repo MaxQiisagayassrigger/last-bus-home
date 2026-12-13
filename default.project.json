@@ -1,0 +1,74 @@
+{
+  "name": "LastBusHome",
+  "tree": {
+    "$className": "DataModel",
+
+    "ReplicatedStorage": {
+      "Shared": {
+        "$path": "src/shared"
+      },
+      "Remotes": {
+        "$className": "Folder"
+      },
+      "State": {
+        "$className": "Folder"
+      }
+    },
+
+    "ServerScriptService": {
+      "Server": {
+        "$path": "src/server"
+      }
+    },
+
+    "StarterPlayer": {
+      "$properties": {
+        "CameraMaxZoomDistance": 28,
+        "CameraMinZoomDistance": 0.5,
+        "EnableMouseLockOption": false
+      },
+      "StarterPlayerScripts": {
+        "Client": {
+          "$path": "src/client"
+        }
+      }
+    },
+
+    "Players": {
+      "$properties": {
+        "RespawnTime": 3
+      }
+    },
+
+    "Lighting": {
+      "$properties": {
+        "ClockTime": 0,
+        "Brightness": 1,
+        "GlobalShadows": true,
+        "Ambient": [0.09, 0.09, 0.13],
+        "OutdoorAmbient": [0.12, 0.12, 0.18],
+        "FogStart": 40,
+        "FogEnd": 260,
+        "FogColor": [0.04, 0.05, 0.08],
+        "ExposureCompensation": -0.2
+      },
+      "Atmosphere": {
+        "$className": "Atmosphere",
+        "$properties": {
+          "Density": 0.42,
+          "Offset": 0.1,
+          "Haze": 2.2,
+          "Glare": 0,
+          "Color": [0.55, 0.6, 0.72],
+          "Decay": [0.35, 0.38, 0.5]
+        }
+      }
+    },
+
+    "SoundService": {
+      "$properties": {
+        "RespectFilteringEnabled": true
+      }
+    }
+  }
+}

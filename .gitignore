@@ -1,0 +1,19 @@
+# Build outputs
+build/
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+!assets/**/*.rbxm
+
+# Local toolchain (downloaded by scripts/setup-tools.sh)
+tools/bin/
+tools/globalTypes.d.luau
+
+# Rojo / luau-lsp artifacts
+sourcemap.json
+*.rbxl.lock
+*.rbxlx.lock
+
+# OS
+.DS_Store
