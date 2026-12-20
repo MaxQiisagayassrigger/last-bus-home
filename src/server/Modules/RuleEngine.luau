@@ -141,16 +141,27 @@ function RuleEngine.update(dt: number)
 	local switchedOffOutside = (not inTunnel) and fuseOK and not bus.lightsOn and graceOver
 	accumulate("never_dark", switchedOffOutside, 10, "The bus went dark outside a tunnel", dt)
 
+	-- Where the bus is: level with a shelter, or out at the depot ends.
+	local atShelter = Game.Passengers.nearestStopWindow(drive.distance) ~= nil
+	local nearDepot = drive.distance < 20 or drive.distance > Game.Shift.finalDistance() - 60
+
 	-- Unscheduled stop: sitting still somewhere that isn't a shelter.
 	if active.marked_stops then
 		local stoppedFor = drive.stoppedFor()
 		local limit = drive.engineOK and 6 or 12
-		local atShelter = Game.Passengers.nearestStopWindow(drive.distance) ~= nil
-		local nearDepot = drive.distance < 20 or drive.distance > Game.Shift.finalDistance() - 60
 		if drive.isStopped() and stoppedFor > limit and not atShelter and not nearDepot then
 			RuleEngine.violate("marked_stops", "Stopped somewhere that isn't a marked stop")
 		end
 	end
+
+	-- An open door away from a shelter is an invitation.
+	accumulate(
+		"door_between_stops",
+		bus.doorOpen and not atShelter and not nearDepot,
+		2.5,
+		"The door stood open somewhere that isn't a stop",
+		dt
+	)
 
 	-- Ticketless riders are judged each time a new stop comes level with the door.
 	if active.ticketless then

@@ -72,6 +72,14 @@ RulesCatalog.List = {
 		consequence = "ticketless_turns",
 		tip = "Check tickets as soon as they sit down. Evict before the next shelter.",
 	},
+	{
+		id = "door_between_stops",
+		text = "Never open the door between stops.",
+		short = "Door shut between stops",
+		dread = 19,
+		consequence = "phantom",
+		tip = "The door is only for shelters. Opened anywhere else, it is an invitation.",
+	},
 }
 
 RulesCatalog.ById = {}
