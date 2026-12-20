@@ -52,7 +52,7 @@ slowly, they never make the boarding decision for you.
 
 ### The rules pool
 
-Night 1 is always the canonical trio. Later nights draw three from eight:
+Night 1 is always the canonical trio. Later nights draw three from nine:
 
 - Never stop for passengers wearing red.
 - Keep the lights off inside tunnels.
@@ -62,6 +62,7 @@ Night 1 is always the canonical trio. Later nights draw three from eight:
 - Do not stop anywhere except marked stops.
 - Never take a shortcut with more than three passengers aboard.
 - Anyone without a valid ticket must be off before the next stop.
+- Never open the door between stops.
 
 Breaking a rule adds **static** (dread) and fires a consequence: lights flicker, the tunnel gets
 longer, a passenger vanishes, an extra passenger appears, an unmapped shelter shows up, Route 0
