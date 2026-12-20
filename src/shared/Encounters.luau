@@ -1,6 +1,6 @@
 --[[
 	Encounters
-	The fifteen passengers a route can put at a shelter tonight, plus the phantom (who is never
+	The sixteen passengers a route can put at a shelter tonight, plus the phantom (who is never
 	at a shelter; it simply appears in a seat). Everything the conductor can discover lives here so
 	the client can render the passenger and the server can judge the crew's decisions.
 
@@ -407,6 +407,34 @@ Encounters.List = {
 		tell = "Route 0 is not on any map. The child was its ticket.",
 		souvenir = { id = "route0_ticket", name = "Route 0 Ticket" },
 		onBoard = "route0",
+	},
+	{
+		id = "bride",
+		look = "A woman in a white wedding dress holding a bouquet. The hem is wet, though the street is dry.",
+		rig = {
+			skin = C(232, 214, 196),
+			shirt = C(240, 237, 228),
+			pants = C(240, 237, 228),
+			hood = C(240, 237, 228),
+			shoes = C(240, 240, 240),
+			luggage = { kind = "bundle", color = C(238, 230, 210) },
+		},
+		wearsRed = false,
+		ticket = "SINGLE · Route 12 · Destination: ST. ANNE'S · Valid tonight · (no name)",
+		ticketValid = true,
+		luggage = "A bouquet of white roses in damp paper. Every flower is open. None of them smell of anything.",
+		reflection = false,
+		lines = {
+			"He's waiting at the church. He's been waiting a while.",
+			"Don't be late. Please don't be late.",
+			"I've been standing here since the flowers were fresh.",
+		},
+		human = false,
+		admit = false,
+		fare = 0,
+		tell = "Fifty years in a wedding dress at a shelter, waiting for a wedding that finished without her.",
+		souvenir = { id = "bouquet", name = "Bouquet" },
+		onBoard = "dread",
 	},
 }
 
