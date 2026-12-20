@@ -1,6 +1,6 @@
 --[[
 	EventManager (server)
-	Dread, the five supernatural events, and the consequences rules hand out. Nothing here ends
+	Dread, the six supernatural events, and the consequences rules hand out. Nothing here ends
 	the run directly; dread thresholds bend the route (roads repeat, Route 0 appears) and at 100 the
 	city simply takes you to a depot that isn't yours.
 ]]
@@ -28,6 +28,7 @@ local repeatUsed = false
 local route0Used = false
 local takenUsed = false
 local route0 = { pending = false, inside = false, brokenAtEntry = 0 }
+local wrongTurn = { pending = false, lastId = 0 }
 local hintSent = false
 local tunnelEventDone: { [number]: boolean } = {}
 local lastKind = "depot"
@@ -63,6 +64,7 @@ function EventManager.reset()
 	route0Used = false
 	takenUsed = false
 	route0 = { pending = false, inside = false, brokenAtEntry = 0 }
+	wrongTurn = { pending = false, lastId = 0 }
 	hintSent = false
 	tunnelEventDone = {}
 	lastKind = "depot"
@@ -252,6 +254,18 @@ function EventManager.trigger(id: string)
 		end
 	elseif id == "route0" then
 		EventManager.enterRoute0("event")
+	elseif id == "wrong_turn" then
+		if wrongTurn.pending then
+			return
+		end
+		local Shift = Game.Shift
+		local cur = Shift.indexAt(Game.Drive.distance)
+		local extra = RouteGen.branchSegments(Shift.route, "shortcut")
+		Shift.insertAfter(cur, extra)
+		wrongTurn.pending = true
+		wrongTurn.lastId = extra[#extra].id
+		Net.fireAll("FX", "wrong_turn")
+		Net.log("The wheel turns itself. This street has no name on any map.", "rule")
 	end
 end
 
@@ -425,6 +439,9 @@ local function pickRandomEvent(): string?
 	if not route0Used and EventManager.dread > 30 then
 		add("route0", 1)
 	end
+	if not wrongTurn.pending then
+		add("wrong_turn", 2)
+	end
 	if #pool == 0 then
 		return nil
 	end
@@ -483,6 +500,23 @@ function EventManager.update(dt: number)
 		end
 	end
 	lastKind = kind
+
+	-- wrong turn: once the detour is behind us, the road quietly rejoins the route
+	if wrongTurn.pending then
+		local idx = nil
+		for i, seg in ipairs(Shift.segments()) do
+			if seg.id == wrongTurn.lastId then
+				idx = i
+				break
+			end
+		end
+		if not idx or Shift.indexAt(Game.Drive.distance) > idx then
+			wrongTurn.pending = false
+			EventManager.addDread(8, "wrong_turn")
+			Net.log("The street bends back onto Route 12. You don't remember turning around.", "info")
+			survive("wrong_turn")
+		end
+	end
 
 	-- Route 0 entry / exit tracking
 	if route0.pending then

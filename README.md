@@ -7,7 +7,7 @@ the run — it changes the journey.
 
 This is the **"sensible first version"** from the pitch: one bus, one ~10-minute procedurally mixed
 route, four cooperative jobs (with NPC coworkers filling empty seats), fifteen passenger
-encounters, five supernatural events, one depot room to decorate, and the rotating rule set.
+encounters, six supernatural events, one depot room to decorate, and the rotating rule set.
 
 ## Run it in Roblox Studio
 
@@ -71,7 +71,7 @@ that isn't yours.
 ### Events
 
 Radio calls (dispatch… or something saying your name), blackouts, engine stalls, the extra
-passenger nobody admitted, and Route 0.
+passenger nobody admitted, Route 0, and the wrong turn that bends back onto the route on its own.
 
 ## Project layout
 
@@ -95,7 +95,7 @@ src/server/Modules/
   Drive                  speed/distance authority, fork choices
   PassengerManager       waiting, boarding, inspection, eviction, phantoms
   RuleEngine             continuous and event rules -> dread + consequences
-  EventManager           dread, the five events, route bending
+  EventManager           dread, the six events, route bending
   Crew                   roles, NPC coworkers, switches, repairs, driver seat
   Progression            saves, run tally, end-of-run summary
   Depot                  decoration slots, paint

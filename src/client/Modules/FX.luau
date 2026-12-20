@@ -105,6 +105,10 @@ function FX.play(kind: string)
 	elseif kind == "repeat" then
 		play("Ping", 0.5, 0.4)
 		flash(Color3.fromRGB(80, 40, 120), 0.3)
+	elseif kind == "wrong_turn" then
+		play("Swoosh", 0.5, 0.6)
+		flash(Color3.fromRGB(20, 30, 50), 0.25)
+		shake = 0.4
 	elseif kind == "route0_enter" then
 		play("Lightning", 0.7, 0.8)
 		flash(Color3.fromRGB(180, 10, 10), 0.6)

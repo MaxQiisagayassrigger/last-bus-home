@@ -1,6 +1,6 @@
 --[[
 	Events
-	The five supernatural events of the first version. Logic lives in server/Modules/EventManager;
+	The supernatural events. Logic lives in server/Modules/EventManager;
 	this file is the catalogue the client uses for names, log lines and souvenirs.
 ]]
 
@@ -37,6 +37,12 @@ Events.List = {
 		description = "The road ahead is not on the map.",
 		souvenir = { id = "route0_transfer", name = "Route 0 Transfer" },
 	},
+	{
+		id = "wrong_turn",
+		name = "Wrong Turn",
+		description = "The wheel turns itself onto a street that isn't on any map. It bends back eventually.",
+		souvenir = { id = "wrong_street_map", name = "Map of a Street That Isn't There" },
+	},
 }
 
 Events.ById = {}
@@ -51,6 +57,7 @@ Events.Souvenirs = {
 	spark_plug = { name = "Blackened Spark Plug", color = Color3.fromRGB(90, 90, 95) },
 	blank_ticket = { name = "Blank Ticket", color = Color3.fromRGB(240, 240, 240) },
 	route0_transfer = { name = "Route 0 Transfer", color = Color3.fromRGB(150, 30, 30) },
+	wrong_street_map = { name = "Map of a Street That Isn't There", color = Color3.fromRGB(80, 85, 70) },
 	red_ticket = { name = "Red Ticket", color = Color3.fromRGB(200, 30, 30) },
 	humming_case = { name = "Humming Briefcase", color = Color3.fromRGB(70, 50, 35) },
 	yellow_raincoat = { name = "Yellow Raincoat", color = Color3.fromRGB(235, 200, 40) },
