@@ -58,6 +58,7 @@ Events.Souvenirs = {
 	spare_keys = { name = "Spare Keys (yours)", color = Color3.fromRGB(200, 180, 90) },
 	clipboard = { name = "Inspector's Clipboard", color = Color3.fromRGB(200, 200, 205) },
 	route0_ticket = { name = "Route 0 Ticket", color = Color3.fromRGB(210, 210, 220) },
+	bouquet = { name = "Bouquet", color = Color3.fromRGB(238, 230, 210) },
 	first_sunrise = { name = "First Sunrise", color = Color3.fromRGB(255, 190, 90) },
 	wrong_depot = { name = "Photo of the Other Depot", color = Color3.fromRGB(40, 40, 50) },
 }

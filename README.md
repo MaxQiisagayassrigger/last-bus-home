@@ -6,7 +6,7 @@ the forks and keep the bus running. Every shift opens with three rules. Breaking
 the run — it changes the journey.
 
 This is the **"sensible first version"** from the pitch: one bus, one ~10-minute procedurally mixed
-route, four cooperative jobs (with NPC coworkers filling empty seats), fifteen passenger
+route, four cooperative jobs (with NPC coworkers filling empty seats), sixteen passenger
 encounters, five supernatural events, one depot room to decorate, and the rotating rule set.
 
 ## Run it in Roblox Studio
@@ -80,7 +80,7 @@ default.project.json     Rojo tree (ReplicatedStorage.Shared / ServerScriptServi
 src/shared/              Data + pure logic used by both sides
   Config                 tunables (segment length, speeds, timings, economy)
   RulesCatalog           the rule pool and the nightly pick
-  Encounters             the 15 passengers (+ the phantom) with every inspectable detail
+  Encounters             the 16 passengers (+ the phantom) with every inspectable detail
   Events                 event catalogue and souvenir list
   RouteGen               seeded route construction, forks, Route 0, echoes
   WorldBuilder           builds a route segment out of parts (client-rendered): buildings with inset
